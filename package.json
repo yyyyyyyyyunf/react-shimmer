@@ -1,6 +1,6 @@
 {
   "name": "@fly4react/shimmer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React shimmer skeletons derived from your real component layout at runtime",
   "type": "module",
   "main": "./dist/index.cjs",
