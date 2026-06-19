@@ -1,0 +1,50 @@
+.shimmerContainer {
+  position: relative;
+  isolation: isolate;
+  --shimmer-background-color: #e5e7eb;
+  --shimmer-wave-color: rgba(255, 255, 255, 0.6);
+  --shimmer-duration: 1.5s;
+  --shimmer-fallback-radius: 4px;
+}
+
+.shimmerLayer {
+  color: transparent;
+  pointer-events: none;
+}
+
+.shimmerBlock {
+  position: absolute;
+  z-index: 1;
+  background-color: var(--shimmer-background-color);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shimmerBlock::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    var(--shimmer-wave-color) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer var(--shimmer-duration) infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmerBlock::after {
+    animation: none;
+  }
+}
